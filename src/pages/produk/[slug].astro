@@ -4,10 +4,13 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import MediaGallery from '../../components/MediaGallery.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { products, type Product } from '../../data/products';
+import { adminWhatsApp, buildWaUrl } from '../../data/whatsapp-admins';
 
 export function getStaticPaths() {
   return products.map((product) => {
-    const related = products.filter((p) => product.relatedSlugs?.includes(p.slug) || p.categorySlug === product.categorySlug && p.id !== product.id);
+    const related = products.filter(
+      (p) => (product.relatedSlugs?.includes(p.slug) || (p.categorySlug === product.categorySlug && p.id !== product.id)) && p.id !== product.id
+    );
     return {
       params: { slug: product.slug },
       props: { product, relatedProducts: related.slice(0, 3) }
@@ -27,15 +30,43 @@ const breadcrumbItems = [
   { label: product.name, href: `/produk/${product.slug}/` }
 ];
 
-const waMessage = encodeURIComponent(
-  `Halo Mas Otello Griya Alfath,\nSaya ingin meminta informasi dan penawaran produk "${product.name}" (${product.brand}) untuk kebutuhan proyek.\nMohon informasi spesifikasi teknis, ketersediaan stok, dan penawaran harga terbaiknya. Terima kasih!`
-);
-const waLink = `https://wa.me/6282157249454?text=${waMessage}`;
+const primaryAdmin = adminWhatsApp[0];
+const secondaryAdmin = adminWhatsApp[1] || adminWhatsApp[0];
 
-const evitaProductMsg = encodeURIComponent(
-  `Halo Mbak Evita Griya Alfath, saya ingin menanyakan informasi stok produk "${product.name}" (${product.brand}) dan harga eceran toko. Terima kasih!`
-);
-const evitaLink = `https://wa.me/6282134516288?text=${evitaProductMsg}`;
+const waMessage = `Halo ${primaryAdmin.name} Griya Alfath,\nSaya ingin meminta informasi dan penawaran produk "${product.name}" (${product.brand}) untuk kebutuhan proyek.\nMohon informasi spesifikasi teknis, ketersediaan stok, dan penawaran harga terbaiknya. Terima kasih!`;
+const waLink = buildWaUrl(primaryAdmin.phone, waMessage);
+
+const evitaProductMsg = `Halo ${secondaryAdmin.name} Griya Alfath, saya ingin menanyakan informasi stok produk "${product.name}" (${product.brand}) dan harga eceran toko. Terima kasih!`;
+const evitaLink = buildWaUrl(secondaryAdmin.phone, evitaProductMsg);
+
+const siteUrl = 'https://plafonpvcsolo.com';
+const pageCanonical = `${siteUrl}/produk/${product.slug}/`;
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Product',
+      '@id': `${pageCanonical}#product`,
+      name: product.name,
+      description: product.description,
+      image: product.media.map((m) => new URL(m.src, siteUrl).href),
+      brand: {
+        '@type': 'Brand',
+        name: product.brand,
+      },
+      category: product.category,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageCanonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Katalog Produk', item: `${siteUrl}/katalog/` },
+        { '@type': 'ListItem', position: 3, name: product.name, item: pageCanonical },
+      ],
+    },
+  ],
+};
 ---
 
 <BaseLayout
@@ -44,6 +75,7 @@ const evitaLink = `https://wa.me/6282134516288?text=${evitaProductMsg}`;
   currentPath={`/produk/${product.slug}/`}
   image={product.image}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
   <!-- Page Banner -->
   <section class="page-banner">
     <video autoplay muted loop playsinline poster="/images/hero/hero-plafon-main.webp" class="banner-video-bg" aria-hidden="true">
@@ -113,14 +145,58 @@ const evitaLink = `https://wa.me/6282134516288?text=${evitaProductMsg}`;
                 </div>
               </div>
             )}
+            {product.unitOptions && product.unitOptions.length > 0 && (
+              <div class="unit-options-wrapper">
+                <h3>Pilihan Unit &amp; Kebutuhan Pengadaan</h3>
+                <div class="unit-options-grid">
+                  {product.unitOptions.map((u) => (
+                    <div class="unit-card">
+                      <span class="unit-tag">{u.tag}</span>
+                      <h4>{u.title}</h4>
+                      <p>{u.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {product.faqs && product.faqs.length > 0 && (
+              <div class="product-faq-wrapper">
+                <h3>Pertanyaan Umum {product.name}</h3>
+                <div class="faq-list">
+                  {product.faqs.map((item, idx) => (
+                    <details class="faq-item" open={idx === 0}>
+                      <summary class="faq-question">{item.q}</summary>
+                      <div class="faq-answer">
+                        <p>{item.a}</p>
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
-        <!-- Right Column: Sticky Commercial & CTA Sidebar -->
+        <!-- Right Column: Open Natural-Height Commercial & CTA Panel -->
         <aside class="product-sidebar-col">
           <div class="product-sticky-card">
+            {product.brandLogo && (
+              <div class="sidebar-brand-logo-wrap">
+                <img
+                  src={product.brandLogo}
+                  alt={`Logo Resmi ${product.brand}`}
+                  class="sidebar-brand-logo"
+                  width="140"
+                  height="140"
+                  loading="lazy"
+                />
+              </div>
+            )}
             {product.isBestSeller && (
-              <span class="sidebar-best-seller-tag">★ Produk Terlaris (Best Seller)</span>
+              <span class="sidebar-best-seller-tag">
+                {product.tagline ? `★ ${product.tagline}` : '★ Produk Terlaris (Best Seller)'}
+              </span>
             )}
             <span class="product-cat-kicker">{product.category}</span>
             <h2 class="sidebar-prod-title">{product.name}</h2>
@@ -130,8 +206,7 @@ const evitaLink = `https://wa.me/6282134516288?text=${evitaProductMsg}`;
 
             <!-- B2B Value Badges -->
             <div class="b2b-guarantee-pills">
-              <span class="pill-badge">Stok Gudang Siap Kirim</span>
-              <span class="pill-badge">Material Bersertifikasi</span>
+              <span class="pill-badge">Material Berkualitas</span>
               <span class="pill-badge">Layanan Aplikator Ahli</span>
             </div>
 
@@ -144,7 +219,7 @@ const evitaLink = `https://wa.me/6282134516288?text=${evitaProductMsg}`;
               <!-- Primary CTA: WhatsApp Mas Otello -->
               <a href={waLink} target="_blank" rel="noopener" class="btn btn-whatsapp-green w-100 btn-action-lg">
                 <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.33C9.33 7.33 9 7.41 8.74 7.69C8.47 7.96 7.74 8.64 7.74 10.05C7.74 11.45 8.77 12.81 8.91 13C9.05 13.2 10.92 16.08 13.8 17.32C14.49 17.61 15.02 17.79 15.44 17.93C16.13 18.15 16.76 18.12 17.26 18.04C17.81 17.96 18.96 17.35 19.2 16.67C19.44 16 19.44 15.41 19.37 15.3C19.3 15.19 19.11 15.12 18.82 14.98C18.53 14.84 17.11 14.14 16.85 14.05C16.59 13.95 16.4 13.91 16.21 14.2C16.02 14.5 15.48 15.12 15.31 15.3C15.15 15.5 14.99 15.52 14.7 15.37C14.41 15.23 13.49 14.93 12.4 13.96C11.55 13.2 10.98 12.27 10.82 11.98C10.65 11.7 10.8 11.54 10.95 11.4C11.08 11.27 11.24 11.06 11.39 10.89C11.53 10.72 11.58 10.6 11.68 10.4C11.77 10.2 11.72 10.03 11.65 9.89C11.58 9.74 11 8.33 10.76 7.76C10.53 7.21 10.3 7.28 10.13 7.27L9.53 7.33Z"/></svg>
-                <span>Minta Penawaran Harga</span>
+                <span>Cek Harga</span>
               </a>
 
               <!-- Secondary Row: Lihat Detail & Unduh E-Katalog (Sejajar) -->
@@ -157,7 +232,7 @@ const evitaLink = `https://wa.me/6282134516288?text=${evitaProductMsg}`;
                 {product.pdfCatalog && (
                   <a href={product.pdfCatalog} target="_blank" rel="noopener" class="btn btn-primary btn-sub-action" download>
                     <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-                    <span>Unduh E-Katalog</span>
+                    <span>Unduh Katalog</span>
                   </a>
                 )}
               </div>
@@ -165,21 +240,19 @@ const evitaLink = `https://wa.me/6282134516288?text=${evitaProductMsg}`;
               <!-- Secondary CTA: Kalkulator -->
               <a href="/kalkulator/" class="btn btn-outline-primary w-100 btn-calc">
                 <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-6 2h5v3h-5V5zm-2 0v3H6V5h5zm-5 5h5v3H6v-3zm7 0h5v3h-5v-3zm-7 5h5v4H6v-4zm7 4v-4h5v4h-5z"/></svg>
-                <span>Simulasi Biaya di Kalkulator</span>
+                <span>Hitung Biaya</span>
               </a>
             </div>
 
             <!-- Contacts Reference -->
             <div class="sidebar-contact-box">
               <span class="sc-title">Saluran Penjualan Resmi:</span>
-              <div class="sc-item">
-                <span>Mas Otello (Proyek/B2B):</span>
-                <a href={waLink} target="_blank" rel="noopener">0821-5724-9454</a>
-              </div>
-              <div class="sc-item">
-                <span>Mbak Evita (Admin Toko):</span>
-                <a href={evitaLink} target="_blank" rel="noopener">0821-3451-6288</a>
-              </div>
+              {adminWhatsApp.map((admin) => (
+                <div class="sc-item">
+                  <span>{admin.name} ({admin.role.split('&')[0].trim()}):</span>
+                  <a href={admin.id === 1 ? waLink : evitaLink} target="_blank" rel="noopener">{admin.phoneDisplay}</a>
+                </div>
+              ))}
             </div>
           </div>
         </aside>
@@ -226,10 +299,14 @@ const evitaLink = `https://wa.me/6282134516288?text=${evitaProductMsg}`;
 
   .product-detail-grid {
     display: grid;
-    grid-template-columns: 1fr 360px;
-    gap: 3rem;
-    align-items: stretch;
+    grid-template-columns: 1fr 370px;
+    gap: 2.5rem;
+    align-items: start;
     margin-bottom: 4rem;
+  }
+
+  .product-main-col {
+    min-width: 0;
   }
 
   .product-gallery-box {
@@ -350,10 +427,9 @@ const evitaLink = `https://wa.me/6282134516288?text=${evitaProductMsg}`;
     color: var(--text-muted);
   }
 
-  /* Sidebar Sticky */
+  /* Right Product Info Panel — Natural Height, Zero Internal Scroll */
   .product-sidebar-col {
-    position: relative;
-    height: 100%;
+    min-width: 0;
   }
 
   .product-sticky-card {
@@ -362,8 +438,109 @@ const evitaLink = `https://wa.me/6282134516288?text=${evitaProductMsg}`;
     border-radius: var(--radius-lg);
     padding: 1.85rem;
     box-shadow: var(--shadow-md);
-    position: sticky;
-    top: 96px;
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .sidebar-brand-logo-wrap {
+    display: flex;
+    justify-content: center;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .sidebar-brand-logo {
+    max-height: 76px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .unit-options-wrapper,
+  .product-faq-wrapper {
+    margin: 2.5rem 0;
+  }
+
+  .unit-options-wrapper h3,
+  .product-faq-wrapper h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 1rem;
+  }
+
+  .unit-options-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .unit-card {
+    background-color: var(--bg-alt);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+  }
+
+  .unit-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.35rem;
+  }
+
+  .unit-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.35rem;
+  }
+
+  .unit-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin: 0;
+    text-align: left;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: #ffffff;
+    overflow: hidden;
+  }
+
+  .faq-question {
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--primary);
+    cursor: pointer;
+  }
+
+  .faq-answer {
+    padding: 0 1.25rem 1rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .faq-answer p {
+    margin: 0;
+    text-align: left;
   }
 
   .sidebar-best-seller-tag {
@@ -541,11 +718,15 @@ const evitaLink = `https://wa.me/6282134516288?text=${evitaProductMsg}`;
     }
     .product-sticky-card {
       position: static;
+      height: auto;
       max-height: none;
-      overflow-y: visible;
+      overflow: visible;
     }
     .related-grid {
       grid-template-columns: repeat(2, 1fr);
+    }
+    .unit-options-grid {
+      grid-template-columns: 1fr;
     }
   }
 

@@ -8,7 +8,8 @@ export default defineConfig({
     format: 'directory'
   },
   redirects: {
-    '/e-katalog': '/produk'
+    '/e-katalog': '/produk',
+    '/plafon-pvc-tellofon': '/produk/plafon-pvc-tellofon/'
   }
 });
 

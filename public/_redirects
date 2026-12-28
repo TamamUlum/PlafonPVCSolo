@@ -7,6 +7,8 @@
 # Core Manual Redirects
 /e-katalog    /produk/    301
 /e-katalog/   /produk/    301
+/plafon-pvc-tellofon    /produk/plafon-pvc-tellofon/    301
+/plafon-pvc-tellofon/   /produk/plafon-pvc-tellofon/    301
 /plafon-pvc-solo    /    301
 /plafon-pvc-solo/   /    301
 

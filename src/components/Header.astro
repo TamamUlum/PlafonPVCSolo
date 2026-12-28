@@ -126,17 +126,20 @@ const ctaMessage = encodeURIComponent(
     align-items: center;
     gap: 0.75rem;
     text-decoration: none;
+    min-width: 0;
   }
 
   .brand-logo img {
     height: 48px;
     width: auto;
     object-fit: contain;
+    flex-shrink: 0;
   }
 
   .brand-text {
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
 
   .brand-title {
@@ -203,7 +206,7 @@ const ctaMessage = encodeURIComponent(
     transform: translateY(-9px) rotate(-45deg);
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1023px) {
     .mobile-toggle {
       display: block;
     }
@@ -215,6 +218,18 @@ const ctaMessage = encodeURIComponent(
     }
     .topbar-content {
       justify-content: center;
+    }
+  }
+
+  @media (max-width: 375px) {
+    .brand-logo img {
+      height: 40px;
+    }
+    .brand-title {
+      font-size: 1rem;
+    }
+    .brand-subtitle {
+      font-size: 0.68rem;
     }
   }
 </style>

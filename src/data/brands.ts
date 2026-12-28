@@ -15,12 +15,24 @@ export interface Brand {
 
 export const brands: Brand[] = [
   {
+    id: 'tellofon',
+    slug: 'tellofon',
+    name: 'TELLOFON',
+    category: 'Best Quality, Best Price',
+    categoryType: 'pvc',
+    image: '/images/brand/logo-tellofon.png',
+    isBestSeller: true,
+    description: 'Brand plafon PVC unggulan Griya Alfath dengan positioning Best Quality, Best Price. Pilihan tepat untuk menghadirkan ruangan yang lebih estetik dengan kualitas terpercaya dan harga kompetitif.',
+    catalogUrl: '/produk/plafon-pvc-tellofon/',
+    whatsappMessage: 'Halo Mas Otello Griya Alfath, saya tertarik dengan Plafon PVC Tellofon (Best Quality, Best Price). Mohon info katalog motif dan penawaran harganya.'
+  },
+  {
     id: 'lamiwood',
     slug: 'lamiwood',
     name: 'LAMIWOOD',
     category: 'Plafon UPVC Premium',
     categoryType: 'pvc',
-    image: '/images/catalog/3. Catalog Lamiwood/Cover Lamiwood.webp',
+    image: '/images/catalog/plafon-pvc-lamiwood/cover-lamiwood.webp',
     isBestSeller: true,
     description: 'Brand unggulan plafon UPVC premium Best Seller dengan 50+ varian motif serat kayu timbul, marmer mewah, sambungan interlock rapat, dan ketahanan air 100% anti rayap.',
     catalogUrl: '/produk/plafon-pvc-lamiwood/',
@@ -43,7 +55,7 @@ export const brands: Brand[] = [
     name: 'SAKURA',
     category: 'Plafon PVC Modern',
     categoryType: 'pvc',
-    image: '/images/catalog/10. Sakura PVC Plafon Catalog/1. Sakura PVC Plafon Catalog.webp',
+    image: '/images/catalog/plafon-pvc-sakura/1-sakura-pvc-plafon-catalog.webp',
     description: 'Plafon PVC modern dengan motif garis minimalis, strip perak elegan, dan permukaan mudah dibersihkan untuk hunian kontemporer.',
     catalogUrl: '/produk/plafon-pvc-sakura/',
     whatsappMessage: 'Halo Mas Otello Griya Alfath, saya ingin info katalog motif plafon PVC Sakura dan ketersediaan stok.'
@@ -109,7 +121,7 @@ export const brands: Brand[] = [
     name: 'MOTTO',
     category: 'Vinyl, Wallboard & PVC Board',
     categoryType: 'panel',
-    image: '/images/catalog/5. Motto Wallboard Catalog/1. Katalog Wallboard 40ccx295cm.webp',
+    image: '/images/catalog/motto-wallboard/1-katalog-wallboard-40ccx295cm.webp',
     description: 'Rangkaian dekorasi interior modern meliputi lantai vinyl seri LM, fluted wallboard 40cm x 295cm, dan lembaran PVC board motif marmer 122cm x 290cm.',
     catalogUrl: '/produk/motto-wall-panel/',
     whatsappMessage: 'Halo Mas Otello Griya Alfath, saya ingin info katalog wallboard, vinyl flooring, dan PVC board merek Motto.'
@@ -120,7 +132,7 @@ export const brands: Brand[] = [
     name: 'JANUR',
     category: 'Lis Pigura & Wall Panel WPC',
     categoryType: 'panel',
-    image: '/images/catalog/1. Katalog JANUR Lis Pigura/1. Katalog JANUR Lis Pigura PS Premium.webp',
+    image: '/images/catalog/janur-lis-pigura/1-katalog-janur-lis-pigura-ps-premium.webp',
     description: 'Spesialis lis pigura polystirene (PS) premium, moulding dinding elegan, dan wall panel WPC seri J dan WP bertekstur kayu 3 dimensi.',
     catalogUrl: '/produk/janur-wall-panel/',
     whatsappMessage: 'Halo Mas Otello Griya Alfath, saya ingin konsultasi lis pigura PS Premium dan WPC wall panel merek Janur.'
@@ -131,7 +143,7 @@ export const brands: Brand[] = [
     name: 'HONOR DECORATION',
     category: 'Hollow Kisi-kisi & Louver',
     categoryType: 'aksesori',
-    image: '/images/catalog/7. Katalog Hollow Kisi-kisi PT. Honor Decoration/1. Hollow Kisi-kisi.webp',
+    image: '/images/catalog/hollow-kisi-kisi-honor/1-hollow-kisi-kisi.webp',
     description: 'Penyedia hollow kisi-kisi dan kisi interior modern untuk aksen plafon acoustic, louver, dan partisi semi-transparan artistik.',
     catalogUrl: '/produk/hollow-kisi-kisi-honor/',
     whatsappMessage: 'Halo Mas Otello Griya Alfath, saya ingin info katalog hollow kisi-kisi dan louver interior dari Honor Decoration.'

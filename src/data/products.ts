@@ -10,9 +10,14 @@ export interface Product {
   slug: string;
   name: string;
   brand: string;
-  brandSlug: 'lamiwood' | 'alfafon' | 'sakura' | 'jayaboard' | 'kencana' | 'honor-decoration' | 'motto' | 'janur' | 'batik' | 'golden' | 'indoking';
+  brandSlug: 'tellofon' | 'lamiwood' | 'alfafon' | 'sakura' | 'jayaboard' | 'kencana' | 'honor-decoration' | 'motto' | 'janur' | 'batik' | 'golden' | 'indoking';
   category: string;
   categorySlug: 'plafon-pvc' | 'gypsum' | 'baja-ringan' | 'hollow' | 'panel-dinding' | 'aksesori';
+  detailHref?: string;
+  brandLogo?: string;
+  tagline?: string;
+  unitOptions?: { tag: string; title: string; desc: string }[];
+  faqs?: { q: string; a: string }[];
   description: string;
   fullDescription: string;
   image: string;
@@ -27,6 +32,84 @@ export interface Product {
 }
 
 export const products: Product[] = [
+  // 0. BRAND: TELLOFON (BEST QUALITY, BEST PRICE)
+  {
+    id: 'plafon-pvc-tellofon',
+    slug: 'plafon-pvc-tellofon',
+    name: 'Plafon PVC Tellofon',
+    brand: 'TELLOFON',
+    brandSlug: 'tellofon',
+    brandLogo: '/images/brand/brand-tellofon.png',
+    tagline: 'Best Quality, Best Price',
+    category: 'Plafon PVC',
+    categorySlug: 'plafon-pvc',
+    badge: 'Best Quality, Best Price',
+    isBestSeller: true,
+    description: 'Plafon PVC unggulan Griya Alfath dengan ketebalan 8 mm dan struktur Hollow-Core Polimer yang ringan, 100% tahan air, dan anti rayap dengan harga kompetitif.',
+    fullDescription: 'Plafon PVC Tellofon (Standard-to-Mid Tier Series) hadir sebagai jawaban teknis yang rasional untuk menghadirkan ruangan yang lebih estetik dengan kualitas terpercaya dan efisiensi anggaran proyek. Dengan ketebalan konsisten 8 mm, lebar efektif 20 cm, pilihan panjang 4 meter dan 6 meter, serta kemasan 15 lembar per dus, Tellofon dipasang menggunakan standar grid rangka Griya Alfath 60 cm x 40 cm anti-melendut.',
+    image: '/images/catalog/plafon-pvc-tellofon/plafon-pvc-tellofon-main-01.webp',
+    media: [
+      {
+        type: 'image',
+        src: '/images/catalog/plafon-pvc-tellofon/plafon-pvc-tellofon-main-01.webp',
+        alt: 'Aplikasi interior Plafon PVC Tellofon kombinasi motif kayu dan putih dengan lampu LED',
+        caption: 'Aplikasi Interior Plafon PVC Tellofon'
+      },
+      {
+        type: 'image',
+        src: '/images/catalog/plafon-pvc-tellofon/plafon-pvc-tellofon-detail-01.webp',
+        alt: 'Detail panel fisik Plafon PVC Tellofon motif serat kayu dengan sambungan interlock',
+        caption: 'Detail Tekstur & Sambungan Interlock Tellofon'
+      },
+      {
+        type: 'image',
+        src: '/images/catalog/plafon-pvc-tellofon/plafon-pvc-tellofon-installation-01.webp',
+        alt: 'Inspirasi pemasangan drop ceiling Plafon PVC Tellofon dengan lampu gantung modern',
+        caption: 'Inspirasi Pemasangan Drop Ceiling Tellofon'
+      }
+    ],
+    features: [
+      'Ketebalan konsisten 8 mm untuk insulasi termal dasar dan isolasi suara',
+      'Struktur Hollow-Core Polimer ringan untuk mengurangi beban mati rangka',
+      'Ketahanan 100% tahan air dan anti rayap untuk iklim tropis',
+      'Pilihan panjang 4 meter & 6 meter (isi 15 lembar per dus)',
+      'Standar grid rangka Griya Alfath 60 cm x 40 cm anti-melendut'
+    ],
+    specifications: [
+      { label: 'Merek Resmi', value: 'TELLOFON' },
+      { label: 'Positioning', value: 'Best Quality, Best Price (Standard-to-Mid Tier)' },
+      { label: 'Bahan Material', value: 'Hollow-Core Polimer PVC' },
+      { label: 'Lebar Efektif', value: '20 cm' },
+      { label: 'Ketebalan Panel', value: '8 mm' },
+      { label: 'Pilihan Panjang', value: '4 meter & 6 meter' },
+      { label: 'Kemasan Partai / Dus', value: '15 Lembar per Dus' },
+      { label: 'Standar Grid Rangka', value: '60 cm x 40 cm (Griya Alfath)' }
+    ],
+    unitOptions: [
+      { tag: 'Ruangan Standar', title: 'Tellofon 4 Meter', desc: 'Panjang 4 m x Lebar 20 cm. Ideal untuk ruangan standar dan dijual per lembar.' },
+      { tag: 'Ruang Loss / Lebar', title: 'Tellofon 6 Meter', desc: 'Panjang 6 m x Lebar 20 cm. Direkomendasikan untuk bentang ruangan lebar.' },
+      { tag: 'Pengadaan B2B', title: 'Partai / Per Dus', desc: 'Kemasan 15 lembar per dus untuk kebutuhan aplikator, kontraktor, dan toko material.' }
+    ],
+    faqs: [
+      {
+        q: 'Apa perbedaan pilihan panjang Tellofon 4 meter dan 6 meter?',
+        a: 'Tellofon 4 meter (lebar 20 cm) ideal untuk ruangan berukuran standar dan dijual per lembar, sedangkan Tellofon 6 meter (lebar 20 cm) sangat direkomendasikan untuk ruang loss atau bentang lebar guna meminimalkan sambungan.'
+      },
+      {
+        q: 'Berapa isi satu dus Plafon PVC Tellofon untuk pembelian partai?',
+        a: 'Berdasarkan spesifikasi katalog Tellofon, kemasan partai atau per dus berisi 15 lembar per dus dengan opsi konsultasi harga B2B untuk aplikator dan kontraktor.'
+      },
+      {
+        q: 'Bagaimana standar rangka yang digunakan Griya Alfath untuk pemasangan Tellofon?',
+        a: 'Griya Alfath menerapkan standar grid rangka 60 cm x 40 cm anti-melendut agar hasil pemasangan plafon PVC Tellofon tetap rata dan kokoh.'
+      },
+      {
+        q: 'Bagaimana saran desain untuk ruangan berbentang sangat luas?',
+        a: 'Untuk bentang ruangan yang sangat luas, disarankan penggunaan warna Solid Doff atau kombinasi Drop Ceiling dua warna untuk memecah pengulangan pola agar tampilan tetap dinamis.'
+      }
+    ],
+    relatedSlugs: ['plafon-pvc-lamiwood', 'plafon-pvc-premium', 'plafon-pvc-sakura']
+  },
   // 1. BRAND: LAMIWOOD (BEST SELLER)
   {
     id: 'plafon-pvc-lamiwood',
@@ -40,11 +123,11 @@ export const products: Product[] = [
     isBestSeller: true,
     description: 'Plafon UPVC kualitas premium nomor satu dengan 50+ pilihan motif serat kayu timbul mewah, anti air 100%, tahan rayap, dan bergaransi resmi untuk hunian modern.',
     fullDescription: 'Lamiwood merupakan produk plafon UPVC unggulan (Best Seller) di Griya Alfath yang teruji dan terpercaya untuk hunian residensial, villa, perkantoran, dan gedung komersial di Solo Raya. Menggunakan formulasi Unplasticized Polyvinyl Chloride berkualitas tinggi yang lebih lentur, tahan benturan, tidak merambatkan api, dan memiliki teknologi pengunci interlock presisi yang membuat sambungan panel tampak mulus dan rapi.',
-    image: '/images/catalog/3. Catalog Lamiwood/Cover Lamiwood.webp',
+    image: '/images/catalog/plafon-pvc-lamiwood/cover-lamiwood.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/3. Catalog Lamiwood/Cover Lamiwood.webp',
+        src: '/images/catalog/plafon-pvc-lamiwood/cover-lamiwood.webp',
         alt: 'Sampul E-Katalog Resmi Plafon UPVC Lamiwood Premium',
         caption: 'Sampul E-Katalog Resmi Lamiwood UPVC'
       },
@@ -57,19 +140,19 @@ export const products: Product[] = [
       },
       {
         type: 'image',
-        src: '/images/catalog/3. Catalog Lamiwood/Lamiwood Ornamen 60x60 cm.webp',
+        src: '/images/catalog/plafon-pvc-lamiwood/lamiwood-ornamen-60x60-cm.webp',
         alt: 'Ornamen Lampu Plafon PVC Lamiwood Ukuran 60x60 cm',
         caption: 'Ornamen Lampu Drop Ceiling Lamiwood 60x60 cm'
       },
       {
         type: 'image',
-        src: '/images/catalog/3. Catalog Lamiwood/Lamiwood Ornamen.webp',
+        src: '/images/catalog/plafon-pvc-lamiwood/lamiwood-ornamen.webp',
         alt: 'Varian Ornamen Tengah Plafon PVC Lamiwood',
         caption: 'Koleksi Ornamen Plafon PVC Lamiwood Elegan'
       },
       {
         type: 'image',
-        src: '/images/catalog/3. Catalog Lamiwood/Lamiwood Ornamen 30x30 cm.webp',
+        src: '/images/catalog/plafon-pvc-lamiwood/lamiwood-ornamen-30x30-cm.webp',
         alt: 'Ornamen Lampu Plafon PVC Lamiwood Ukuran 30x30 cm',
         caption: 'Ornamen Lampu Plafon Lamiwood 30x30 cm'
       }
@@ -92,7 +175,7 @@ export const products: Product[] = [
       { label: 'Garansi Material', value: 'Garansi Resmi Pabrik' },
       { label: 'Aplikasi Rekomendasi', value: 'Ruang Tamu, Kamar Utama, Kamar Mandi, Teras, Ruang Kantor' }
     ],
-    pdfCatalog: '/catalog/3. Katalog Lamiwood.pdf',
+    pdfCatalog: '/catalog/katalog-lamiwood.pdf',
     catalogName: 'Katalog Lamiwood.pdf',
     relatedSlugs: ['plafon-pvc-premium', 'plafon-pvc-sakura', 'janur-lis-pigura']
   },
@@ -109,31 +192,13 @@ export const products: Product[] = [
     badge: 'Motif Terlengkap',
     description: 'Plafon PVC pelopor dengan koleksi motif marmer seri AF, serat kayu laminate, dan pilihan ketebalan mini hingga reguler untuk plafon berkelas.',
     fullDescription: 'Alfafon adalah pelopor plafon PVC di Indonesia dengan reputasi panjang dalam menghadirkan motif marmer glossy dan kayu natural seri AF. Panel plafon PVC Alfafon dibuat dengan teknologi ekstrusi presisi tinggi yang memberikan kestabilan dimensi, bebas timbal, dan ramah lingkungan.',
-    image: '/images/catalog/8. Brosur Alfafon/1. Plafon PVC motif Marmer Kayu seri AF 20001 - AF 20080.webp',
+    image: '/images/brand/brand-alfafon.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/8. Brosur Alfafon/1. Plafon PVC motif Marmer Kayu seri AF 20001 - AF 20080.webp',
-        alt: 'Plafon PVC Alfafon Motif Marmer Kayu seri AF 20001 - AF 20080',
-        caption: 'Plafon PVC Alfafon Seri AF 20001 - AF 20080'
-      },
-      {
-        type: 'image',
-        src: '/images/catalog/8. Brosur Alfafon/2. Plafon PVC motif Marmer Kayu seri AF 20081-AF 20123.webp',
-        alt: 'Plafon PVC Alfafon Seri AF 20081 - AF 20123',
-        caption: 'Plafon PVC Alfafon Seri AF 20081 - AF 20123'
-      },
-      {
-        type: 'image',
-        src: '/images/catalog/8. Brosur Alfafon/7. Alfafon plafon, solusi interior rumah anda.webp',
-        alt: 'Alfafon Plafon Solusi Interior Rumah Modern',
-        caption: 'Alfafon Solusi Plafon Interior Rumah Anda'
-      },
-      {
-        type: 'image',
-        src: '/images/catalog/8. Brosur Alfafon/6. Plafon PVC motif Marmer Kayu seri List PVC.webp',
-        alt: 'Lis PVC Dekoratif Alfafon',
-        caption: 'Koleksi Lis Profil Tepi PVC Alfafon'
+        src: '/images/brand/brand-alfafon.webp',
+        alt: 'Plafon PVC Alfafon Marmer & Wood Series',
+        caption: 'Plafon PVC Alfafon Marmer & Wood Series'
       }
     ],
     features: [
@@ -151,7 +216,7 @@ export const products: Product[] = [
       { label: 'Garansi', value: 'Tahan Air & Rayap Seumur Hidup' },
       { label: 'Aplikasi', value: 'Plafon Rumah Tinggal, Ruko, Gedung Pertemuan' }
     ],
-    pdfCatalog: '/catalog/8. Brosur Alfafon.pdf',
+    pdfCatalog: '/catalog/brosur-alfafon.pdf',
     catalogName: 'Brosur Alfafon.pdf',
     relatedSlugs: ['plafon-pvc-lamiwood', 'plafon-pvc-sakura', 'janur-lis-pigura']
   },
@@ -168,23 +233,23 @@ export const products: Product[] = [
     badge: 'Modern Minimalis',
     description: 'Plafon PVC Sakura dengan corak garis minimalis modern, strip perak / emas elegan, permukaan bersih mengkilap untuk interior kontemporer.',
     fullDescription: 'Sakura PVC Plafon menghadirkan sentuhan minimalis modern yang sangat diminati untuk konsep rumah skandinavia dan modern minimalis di Solo Raya. Menggunakan formula PVC berdensitas stabil yang tahan lentur dan mudah dipotong rapi.',
-    image: '/images/catalog/10. Sakura PVC Plafon Catalog/1. Sakura PVC Plafon Catalog.webp',
+    image: '/images/catalog/plafon-pvc-sakura/1-sakura-pvc-plafon-catalog.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/10. Sakura PVC Plafon Catalog/1. Sakura PVC Plafon Catalog.webp',
+        src: '/images/catalog/plafon-pvc-sakura/1-sakura-pvc-plafon-catalog.webp',
         alt: 'Sakura PVC Plafon Catalog Cover dan Seri Minimalis',
         caption: 'Katalog Resmi Sakura PVC Plafon'
       },
       {
         type: 'image',
-        src: '/images/catalog/10. Sakura PVC Plafon Catalog/2. Sakura PVC Plafon Catalog - Ornamen.webp',
+        src: '/images/catalog/plafon-pvc-sakura/2-sakura-pvc-plafon-catalog-ornamen.webp',
         alt: 'Motif Sakura PVC Plafon Seri Modern',
         caption: 'Pilihan Motif Sakura PVC Plafon'
       },
       {
         type: 'image',
-        src: '/images/catalog/10. Sakura PVC Plafon Catalog/3. Sakura PVC Plafon Catalog - Plafon & Lis PVC.webp',
+        src: '/images/catalog/plafon-pvc-sakura/3-sakura-pvc-plafon-catalog-plafon-dan-lis-pvc.webp',
         alt: 'Varian Tekstur Sakura PVC Plafon',
         caption: 'Varian Strip dan Tekstur Sakura'
       }
@@ -203,7 +268,7 @@ export const products: Product[] = [
       { label: 'Panjang Standar', value: '4 meter' },
       { label: 'Finishing', value: 'Glossy / Silver Hologram Stripe' }
     ],
-    pdfCatalog: '/catalog/10. Sakura PVC Plafon Catalog.pdf',
+    pdfCatalog: '/catalog/sakura-pvc-plafon-catalog.pdf',
     catalogName: 'Sakura PVC Plafon Catalog.pdf',
     relatedSlugs: ['plafon-pvc-lamiwood', 'plafon-pvc-premium']
   },
@@ -220,17 +285,17 @@ export const products: Product[] = [
     badge: 'Standar SNI',
     description: 'Papan gypsum Jayaboard Sheetrock 9mm standar internasional dengan formula anti lendut (Sag-Defying-Strength) dan permukaan halus sempurna.',
     fullDescription: 'Jayaboard merupakan merek papan gypsum nomor 1 di Indonesia yang menjadi pilihan utama arsitek dan kontraktor. Dilengkapi teknologi inti kristal gypsum berkualitas dengan kekuatan anti lendut tinggi, permukaan kertas khusus yang merekat kuat pada kompon, dan menghasilkan bidang plafon rata mulus tanpa sambungan terlihat.',
-    image: '/images/catalog/11. E-catalog Jayaboard Gypsum/1. E-catalog Jayaboard Gypsum.webp',
+    image: '/images/catalog/plafon-gypsum-jayaboard/1-e-catalog-jayaboard-gypsum.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/11. E-catalog Jayaboard Gypsum/1. E-catalog Jayaboard Gypsum.webp',
+        src: '/images/catalog/plafon-gypsum-jayaboard/1-e-catalog-jayaboard-gypsum.webp',
         alt: 'E-Katalog Resmi Jayaboard Gypsum',
         caption: 'E-Katalog Resmi Papan Gypsum Jayaboard'
       },
       {
         type: 'image',
-        src: '/images/catalog/11. E-catalog Jayaboard Gypsum/2. E-catalog Jayaboard Gypsum.webp',
+        src: '/images/catalog/plafon-gypsum-jayaboard/2-e-catalog-jayaboard-gypsum.webp',
         alt: 'Spesifikasi Sistem Rangka Gypsum Jayaboard',
         caption: 'Sistem Rangka & Kompon Jayaboard'
       },
@@ -255,7 +320,7 @@ export const products: Product[] = [
       { label: 'Sertifikasi', value: 'SNI 03-6384 & Green Label' },
       { label: 'Tepi Papan', value: 'Tapered Edge (TE) untuk sambungan kompon mulus' }
     ],
-    pdfCatalog: '/catalog/11. E-catalog Jayaboard Gypsum.pdf',
+    pdfCatalog: '/catalog/e-catalog-jayaboard-gypsum.pdf',
     catalogName: 'E-catalog Jayaboard Gypsum.pdf',
     relatedSlugs: ['hollow-baja-ringan', 'baja-ringan-kencana', 'plafon-pvc-lamiwood']
   },
@@ -272,17 +337,17 @@ export const products: Product[] = [
     badge: 'Baja Kuat SNI',
     description: 'Profil kanal C75 dan reng baja ringan Kencana berstandar SNI resmi dengan lapisan Zincalume tebal, kuat menopang genteng berat dan kanopi.',
     fullDescription: 'Baja Ringan Kencana merupakan produk baja canai dingin (cold formed steel) bersertifikat SNI resmi dengan profil presisi tinggi dan lapisan paduan seng-aluminium (Zincalume) yang melindungi struktur atap dari bahaya korosi karat hingga puluhan tahun.',
-    image: '/images/catalog/9. Katalog Produk Kencana/1. Katalog Produk Kencana.webp',
+    image: '/images/catalog/baja-ringan-kencana/1-katalog-produk-kencana.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/9. Katalog Produk Kencana/1. Katalog Produk Kencana.webp',
+        src: '/images/catalog/baja-ringan-kencana/1-katalog-produk-kencana.webp',
         alt: 'Katalog Produk Resmi Baja Ringan Kencana',
         caption: 'Katalog Produk Rangka Baja Ringan Kencana'
       },
       {
         type: 'image',
-        src: '/images/catalog/9. Katalog Produk Kencana/2. Katalog Produk Kencana.webp',
+        src: '/images/catalog/baja-ringan-kencana/2-katalog-produk-kencana.webp',
         alt: 'Profil Kanal C dan Reng Kencana SNI',
         caption: 'Profil Baja Ringan Kencana SNI'
       },
@@ -307,7 +372,7 @@ export const products: Product[] = [
       { label: 'Profil Reng', value: 'Tinggi 32 mm & 30 mm (tebal 0.45 mm)' },
       { label: 'Garansi', value: 'Garansi Resmi Ketahanan Struktur' }
     ],
-    pdfCatalog: '/catalog/9. Katalog Produk Kencana.pdf',
+    pdfCatalog: '/catalog/katalog-produk-kencana.pdf',
     catalogName: 'Katalog Produk Kencana.pdf',
     relatedSlugs: ['hollow-baja-ringan', 'galvalum-pasir', 'plafon-pvc-lamiwood']
   },
@@ -322,11 +387,11 @@ export const products: Product[] = [
     badge: 'Rangka Kokoh',
     description: 'Besi hollow galvalum Kencana anti-karat untuk rangka plafon PVC dan gypsum dengan profil motif kembang kokoh dan presisi.',
     fullDescription: 'Hollow Galvalum Kencana dirancang khusus sebagai struktur gantung plafon yang kokoh, anti-rayap, dan tahan karat. Dibuat dengan motif profil bergelombang yang meningkatkan daya cengkeram sekrup dan kekakuan rangka.',
-    image: '/images/catalog/9. Katalog Produk Kencana/3. Katalog Produk Kencana - Atap.webp',
+    image: '/images/catalog/baja-ringan-kencana/3-katalog-produk-kencana-atap.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/9. Katalog Produk Kencana/3. Katalog Produk Kencana - Atap.webp',
+        src: '/images/catalog/baja-ringan-kencana/3-katalog-produk-kencana-atap.webp',
         alt: 'Hollow Galvalum Kencana Rangka Plafon',
         caption: 'Rangka Hollow Galvalum Kencana'
       },
@@ -350,7 +415,7 @@ export const products: Product[] = [
       { label: 'Ketebalan Dinding', value: '0.30 mm, 0.35 mm, 0.40 mm' },
       { label: 'Panjang Batang', value: '4.0 meter' }
     ],
-    pdfCatalog: '/catalog/9. Katalog Produk Kencana.pdf',
+    pdfCatalog: '/catalog/katalog-produk-kencana.pdf',
     catalogName: 'Katalog Produk Kencana.pdf',
     relatedSlugs: ['baja-ringan-kencana', 'plafon-pvc-lamiwood', 'plafon-gypsum-jayaboard']
   },
@@ -375,7 +440,7 @@ export const products: Product[] = [
       },
       {
         type: 'image',
-        src: '/images/catalog/9. Katalog Produk Kencana/4. Katalog Produk Kencana - Atap.webp',
+        src: '/images/catalog/baja-ringan-kencana/4-katalog-produk-kencana-atap.webp',
         alt: 'Varian Warna Galvalum Pasir Kencana',
         caption: 'Koleksi Warna Atap Galvalum Kencana'
       }
@@ -393,7 +458,7 @@ export const products: Product[] = [
       { label: 'Ketebalan Dasar', value: '0.30 mm, 0.35 mm TCT' },
       { label: 'Pilihan Panjang', value: 'Custom sesuai pesanan proyek' }
     ],
-    pdfCatalog: '/catalog/9. Katalog Produk Kencana.pdf',
+    pdfCatalog: '/catalog/katalog-produk-kencana.pdf',
     catalogName: 'Katalog Produk Kencana.pdf',
     relatedSlugs: ['baja-ringan-kencana', 'hollow-baja-ringan']
   },
@@ -410,23 +475,23 @@ export const products: Product[] = [
     badge: 'Desain Artistik',
     description: 'Profil hollow kisi-kisi dan louvre gantung PT. Honor Decoration untuk aksen arsitektural plafon modern dan partisi semi-transparan.',
     fullDescription: 'Hollow Kisi-kisi PT. Honor Decoration merupakan inovasi rangka aksen interior yang menghadirkan permainan garis vertikal/horizontal modern. Sangat diminati untuk area lobby, cafe, restoran, dan ruang keluarga bertema industrial-modern.',
-    image: '/images/catalog/7. Katalog Hollow Kisi-kisi PT. Honor Decoration/1. Hollow Kisi-kisi.webp',
+    image: '/images/catalog/hollow-kisi-kisi-honor/1-hollow-kisi-kisi.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/7. Katalog Hollow Kisi-kisi PT. Honor Decoration/1. Hollow Kisi-kisi.webp',
+        src: '/images/catalog/hollow-kisi-kisi-honor/1-hollow-kisi-kisi.webp',
         alt: 'Hollow Kisi-kisi PT. Honor Decoration',
         caption: 'Katalog Resmi Hollow Kisi-kisi Honor'
       },
       {
         type: 'image',
-        src: '/images/catalog/7. Katalog Hollow Kisi-kisi PT. Honor Decoration/2. Hollow Kisi-kisi seri FT5-01 dan FT5-02.webp',
+        src: '/images/catalog/hollow-kisi-kisi-honor/2-hollow-kisi-kisi-seri-ft5-01-dan-ft5-02.webp',
         alt: 'Hollow Kisi-kisi Seri FT5-01 dan FT5-02',
         caption: 'Hollow Kisi-kisi Seri FT5'
       },
       {
         type: 'image',
-        src: '/images/catalog/7. Katalog Hollow Kisi-kisi PT. Honor Decoration/4. Hollow Kisi-kisi seri FT5-05 dan FT10-01.webp',
+        src: '/images/catalog/hollow-kisi-kisi-honor/4-hollow-kisi-kisi-seri-ft5-05-dan-ft10-01.webp',
         alt: 'Hollow Kisi-kisi Seri FT10',
         caption: 'Hollow Kisi-kisi Seri FT10'
       }
@@ -459,29 +524,29 @@ export const products: Product[] = [
     badge: 'Interior Mewah',
     description: 'Panel dinding fluted wallboard 40cm x 295cm tebal 9mm bermotif kisi-kisi modern untuk backdrop TV, kamar tidur, dan dinding interior berkelas.',
     fullDescription: 'Motto Wallboard menghadirkan lini pelapis dinding interior berkelas dengan motif kisi fluted modern berdimensi lebar 40 cm dan panjang 2.95 m. Terbuat dari material PVC komposit berkualitas tinggi dengan ketebalan 9 mm yang tahan air, anti rayap, dan memberikan insulasi visual elegan pada hunian.',
-    image: '/images/catalog/5. Motto Wallboard Catalog/1. Katalog Wallboard 40ccx295cm.webp',
+    image: '/images/catalog/motto-wallboard/1-katalog-wallboard-40ccx295cm.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/5. Motto Wallboard Catalog/1. Katalog Wallboard 40ccx295cm.webp',
+        src: '/images/catalog/motto-wallboard/1-katalog-wallboard-40ccx295cm.webp',
         alt: 'Motto Wallboard Ukuran 40cm x 295cm',
         caption: 'Motto Wallboard Fluted Panel 40x295 cm'
       },
       {
         type: 'image',
-        src: '/images/catalog/5. Motto Wallboard Catalog/2. Katalog Wallboard 40ccx295cm model D-9805-200.webp',
+        src: '/images/catalog/motto-wallboard/2-katalog-wallboard-40ccx295cm-model-d-9805-200.webp',
         alt: 'Motto Wallboard Model D-9805-200',
         caption: 'Motto Wallboard Model D-9805-200'
       },
       {
         type: 'image',
-        src: '/images/catalog/5. Motto Wallboard Catalog/3. Katalog Wallboard 40ccx295cm model D-9001-2.webp',
+        src: '/images/catalog/motto-wallboard/3-katalog-wallboard-40ccx295cm-model-d-9001-2.webp',
         alt: 'Motto Wallboard Model D-9001-2',
         caption: 'Motto Wallboard Model D-9001-2'
       },
       {
         type: 'image',
-        src: '/images/catalog/5. Motto Wallboard Catalog/4. Katalog Wallboard 40ccx295cm model S-025.webp',
+        src: '/images/catalog/motto-wallboard/4-katalog-wallboard-40ccx295cm-model-s-025.webp',
         alt: 'Motto Wallboard Model S-025',
         caption: 'Motto Wallboard Model S-025'
       }
@@ -499,7 +564,7 @@ export const products: Product[] = [
       { label: 'Ketahanan Air', value: 'Waterproof 100% & Anti Rayap' },
       { label: 'Aplikasi', value: 'Backdrop TV, Dinding Kamar Tidur, Lobby Kantor, Koridor' }
     ],
-    pdfCatalog: '/catalog/5. Motto Wallboard Catalog ukuran 40 cm x 295 cm x 0.9 cm.pdf',
+    pdfCatalog: '/catalog/motto-wallboard-catalog-ukuran-40-cm-x-295-cm-x-0-9-cm.pdf',
     catalogName: 'Motto Wallboard Catalog.pdf',
     relatedSlugs: ['motto-pvc-board', 'motto-wall-panel', 'janur-wall-panel']
   },
@@ -514,41 +579,41 @@ export const products: Product[] = [
     badge: 'Marmer Mewah',
     description: 'Lembaran PVC Board motif marmer mewah ukuran besar 122 cm x 290 cm tebal 5 mm. Solusi pengganti marmer alam yang berbobot ringan, tahan air 100%, anti rayap, dan sambungan minim untuk backdrop TV dan dinding mewah.',
     fullDescription: 'Motto PVC Board merupakan material pelapis dinding dan interior premium pengganti marmer alam dengan lembaran ekstra lebar (1.22 x 2.9 meter) dan ketebalan 5 mm. Menghadirkan pola marmer glossy berestetika tinggi seperti tipe LY-035, LY-058, LY-210, hingga MW-A198. Sangat praktis diaplikasikan untuk backdrop televisi ruang keluarga, dinding aksen kamar tidur, dinding lobby kantor, resepsionis, serta partisi komersial tanpa beban struktur yang berat.',
-    image: '/images/catalog/Motto PVC Board/Motto PVC Board 122cmx290cmx5mm type LY-035.webp',
+    image: '/images/catalog/motto-pvc-board/motto-pvc-board-122cmx290cmx5mm-type-ly-035.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/Motto PVC Board/Motto PVC Board 122cmx290cmx5mm type LY-035.webp',
+        src: '/images/catalog/motto-pvc-board/motto-pvc-board-122cmx290cmx5mm-type-ly-035.webp',
         alt: 'Motto PVC Board 122cm x 290cm x 5mm Type LY-035',
         caption: 'Motto PVC Board Marmer Tipe LY-035 (122x290 cm)'
       },
       {
         type: 'image',
-        src: '/images/catalog/Motto PVC Board/Motto PVC Board 122cmx290cmx5mm type LY-058.webp',
+        src: '/images/catalog/motto-pvc-board/motto-pvc-board-122cmx290cmx5mm-type-ly-058.webp',
         alt: 'Motto PVC Board Marmer Mewah Type LY-058',
         caption: 'Motto PVC Board Marmer Tipe LY-058'
       },
       {
         type: 'image',
-        src: '/images/catalog/Motto PVC Board/Motto PVC Board 122cmx290cmx5mm type LY-210.webp',
+        src: '/images/catalog/motto-pvc-board/motto-pvc-board-122cmx290cmx5mm-type-ly-210.webp',
         alt: 'Motto PVC Board Marmer Type LY-210',
         caption: 'Motto PVC Board Motif Marmer Gelap Tipe LY-210'
       },
       {
         type: 'image',
-        src: '/images/catalog/Motto PVC Board/Motto PVC Board 122cmx290cmx5mm type LY-276.webp',
+        src: '/images/catalog/motto-pvc-board/motto-pvc-board-122cmx290cmx5mm-type-ly-276.webp',
         alt: 'Motto PVC Board Marmer Tekstur Type LY-276',
         caption: 'Motto PVC Board Tipe LY-276'
       },
       {
         type: 'image',
-        src: '/images/catalog/Motto PVC Board/Motto PVC Board 122cmx290cmx5mm type LY049.webp',
+        src: '/images/catalog/motto-pvc-board/motto-pvc-board-122cmx290cmx5mm-type-ly049.webp',
         alt: 'Motto PVC Board Pola Granit Type LY049',
         caption: 'Motto PVC Board Tipe LY049'
       },
       {
         type: 'image',
-        src: '/images/catalog/Motto PVC Board/Motto PVC Board 122cmx290cmx5mm type LY209.webp',
+        src: '/images/catalog/motto-pvc-board/motto-pvc-board-122cmx290cmx5mm-type-ly209.webp',
         alt: 'Motto PVC Board Aksen Marmer Type LY209',
         caption: 'Motto PVC Board Tipe LY209'
       }
@@ -581,47 +646,47 @@ export const products: Product[] = [
     badge: 'Aksen Dinding 3D',
     description: 'Panel dinding interior fluted kisi-kisi 3D modern seri WL dengan variasi motif serat kayu natural, abu-abu modern, dan pastel estetik. Memberikan kedalaman visual elegan dan tekstur akustik pada dinding ruangan.',
     fullDescription: 'Motto Wall Panel Seri WL (WL 1001 hingga WL 1020) adalah solusi dekorasi dinding modern dengan motif kisi-kisi fluted 3D yang berdimensi tegas dan proporsional. Dibuat dari material komposit polimer berkualitas tinggi yang tahan lembap, tahan benturan ringan, dan tidak lapuk dimakan usia. Sangat cocok dipadukan dengan indirect lighting (strip LED) pada backdrop TV, headboard tempat tidur, koridor, ruang kerja, hingga cafe dan restoran kekinian.',
-    image: '/images/catalog/Motto Wall Panel/WL 1001.webp',
+    image: '/images/catalog/motto-wall-panel/wl-1001.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/Motto Wall Panel/WL 1001.webp',
+        src: '/images/catalog/motto-wall-panel/wl-1001.webp',
         alt: 'Motto Wall Panel Seri WL 1001 Natural Wood',
         caption: 'Motto Wall Panel Tipe WL 1001'
       },
       {
         type: 'image',
-        src: '/images/catalog/Motto Wall Panel/WL 1002.webp',
+        src: '/images/catalog/motto-wall-panel/wl-1002.webp',
         alt: 'Motto Wall Panel Seri WL 1002 Warm Wood',
         caption: 'Motto Wall Panel Tipe WL 1002'
       },
       {
         type: 'image',
-        src: '/images/catalog/Motto Wall Panel/WL 1005.webp',
+        src: '/images/catalog/motto-wall-panel/wl-1005.webp',
         alt: 'Motto Wall Panel Seri WL 1005 Brown Oak',
         caption: 'Motto Wall Panel Tipe WL 1005'
       },
       {
         type: 'image',
-        src: '/images/catalog/Motto Wall Panel/WL 1008.webp',
+        src: '/images/catalog/motto-wall-panel/wl-1008.webp',
         alt: 'Motto Wall Panel Seri WL 1008 Dark Walnut',
         caption: 'Motto Wall Panel Tipe WL 1008'
       },
       {
         type: 'image',
-        src: '/images/catalog/Motto Wall Panel/WL 1011.webp',
+        src: '/images/catalog/motto-wall-panel/wl-1011.webp',
         alt: 'Motto Wall Panel Seri WL 1011 Grey Minimalist',
         caption: 'Motto Wall Panel Tipe WL 1011'
       },
       {
         type: 'image',
-        src: '/images/catalog/Motto Wall Panel/WL 1012.webp',
+        src: '/images/catalog/motto-wall-panel/wl-1012.webp',
         alt: 'Motto Wall Panel Seri WL 1012 Charcoal Modern',
         caption: 'Motto Wall Panel Tipe WL 1012'
       },
       {
         type: 'image',
-        src: '/images/catalog/Motto Wall Panel/WL 1020.webp',
+        src: '/images/catalog/motto-wall-panel/wl-1020.webp',
         alt: 'Motto Wall Panel Seri WL 1020 Premium Texture',
         caption: 'Motto Wall Panel Tipe WL 1020'
       }
@@ -656,23 +721,23 @@ export const products: Product[] = [
     badge: 'Moulding Elegan',
     description: 'Lis pigura polystirene (PS) premium, siku 3-8cm, lis 12cm, dan moulding dinding Janur bertekstur emas, perak, dan serat kayu mewah.',
     fullDescription: 'JANUR Lis Pigura merupakan solusi ornamen profil dinding dan tepi plafon terlengkap. Menggunakan material Polystirene (PS) padat berkualitas ekspor yang tidak menyusut, tahan lembap, dan memiliki relief motif klasik maupun modern.',
-    image: '/images/catalog/1. Katalog JANUR Lis Pigura/1. Katalog JANUR Lis Pigura PS Premium.webp',
+    image: '/images/catalog/janur-lis-pigura/1-katalog-janur-lis-pigura-ps-premium.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/1. Katalog JANUR Lis Pigura/1. Katalog JANUR Lis Pigura PS Premium.webp',
+        src: '/images/catalog/janur-lis-pigura/1-katalog-janur-lis-pigura-ps-premium.webp',
         alt: 'Katalog JANUR Lis Pigura PS Premium',
         caption: 'Katalog Resmi JANUR Lis Pigura PS Premium'
       },
       {
         type: 'image',
-        src: '/images/catalog/1. Katalog JANUR Lis Pigura/2. Katalog JANUR Lis Pigura siku 3 series.webp',
+        src: '/images/catalog/janur-lis-pigura/2-katalog-janur-lis-pigura-siku-3-series.webp',
         alt: 'Lis Pigura Siku 3 Series JANUR',
         caption: 'JANUR Lis Siku Seri 3 cm'
       },
       {
         type: 'image',
-        src: '/images/catalog/1. Katalog JANUR Lis Pigura/5. Katalog JANUR Lis Pigura 12 CM dan lis Moulding.webp',
+        src: '/images/catalog/janur-lis-pigura/5-katalog-janur-lis-pigura-12-cm-dan-lis-moulding.webp',
         alt: 'Lis Pigura 12 CM dan Lis Moulding JANUR',
         caption: 'JANUR Lis 12 cm & Moulding Dinding'
       }
@@ -690,7 +755,7 @@ export const products: Product[] = [
       { label: 'Panjang Batang', value: '2.4 meter & 3 meter' },
       { label: 'Aplikasi', value: 'Lis Tepi Plafon, Bingkai Cermin, Wall Moulding Dinding' }
     ],
-    pdfCatalog: '/catalog/1. Katalog JANUR Lis Pigura.pdf',
+    pdfCatalog: '/catalog/katalog-janur-lis-pigura.pdf',
     catalogName: 'Katalog JANUR Lis Pigura.pdf',
     relatedSlugs: ['janur-wall-panel', 'plafon-pvc-lamiwood', 'wall-panel-pvc-board']
   },
@@ -705,23 +770,23 @@ export const products: Product[] = [
     badge: 'Wood Plastic Composite',
     description: 'Panel dinding WPC JANUR Seri J, 9 Nat, sekat gantung, dan WP Series dengan tekstur serat kayu alami untuk dinding beraksen mewah.',
     fullDescription: 'JANUR Wall Panel memadukan serbuk kayu daur ulang dengan polimer PVC bermutu tinggi (WPC) yang tahan rayap 100%, tidak lapuk oleh air, dan memiliki aroma serta sentuhan layaknya kayu jati solid.',
-    image: '/images/catalog/2. Katalog JANUR Wall Panel/1. Katalog JANUR Wall Panel.webp',
+    image: '/images/catalog/janur-wall-panel/1-katalog-janur-wall-panel.webp',
     media: [
       {
         type: 'image',
-        src: '/images/catalog/2. Katalog JANUR Wall Panel/1. Katalog JANUR Wall Panel.webp',
+        src: '/images/catalog/janur-wall-panel/1-katalog-janur-wall-panel.webp',
         alt: 'Katalog Resmi JANUR Wall Panel WPC',
         caption: 'Katalog Resmi JANUR Wall Panel'
       },
       {
         type: 'image',
-        src: '/images/catalog/2. Katalog JANUR Wall Panel/3. Katalog JANUR Wall Panel J Series 1-16.webp',
+        src: '/images/catalog/janur-wall-panel/3-katalog-janur-wall-panel-j-series-1-16.webp',
         alt: 'JANUR Wall Panel J Series 1-16',
         caption: 'JANUR Wall Panel J Series'
       },
       {
         type: 'image',
-        src: '/images/catalog/2. Katalog JANUR Wall Panel/5. Katalog JANUR Wall Panel - 9 Nat.webp',
+        src: '/images/catalog/janur-wall-panel/5-katalog-janur-wall-panel-9-nat.webp',
         alt: 'JANUR Wall Panel 9 Nat Kisi-kisi',
         caption: 'JANUR Wall Panel 9 Nat'
       }
@@ -739,7 +804,7 @@ export const products: Product[] = [
       { label: 'Panjang Standar', value: '2.9 meter & 3 meter' },
       { label: 'Aplikasi', value: 'Dinding Foyer, Backdrop Ruang Tamu, Headboard Kamar Tidur' }
     ],
-    pdfCatalog: '/catalog/2. Katalog JANUR Wall Panel.pdf',
+    pdfCatalog: '/catalog/katalog-janur-wall-panel.pdf',
     catalogName: 'Katalog JANUR Wall Panel.pdf',
     relatedSlugs: ['janur-lis-pigura', 'wall-panel-pvc-board', 'plafon-pvc-lamiwood']
   },

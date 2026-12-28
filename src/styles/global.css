@@ -128,8 +128,8 @@ ol {
   max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: clamp(1rem, 3vw, 1.25rem);
+  padding-right: clamp(1rem, 3vw, 1.25rem);
 }
 
 /* Utilities */
@@ -220,6 +220,9 @@ ol {
   justify-content: center;
   gap: 0.6rem;
   padding: 0.75rem 1.45rem;
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
   font-size: 0.95rem;
   font-weight: 600;
   border-radius: var(--radius-md);
@@ -227,6 +230,17 @@ ol {
   border: 1.5px solid transparent;
   transition: var(--transition);
   white-space: nowrap;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
 }
 
 .btn-accent {

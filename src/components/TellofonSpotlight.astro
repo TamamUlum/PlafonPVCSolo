@@ -1,0 +1,220 @@
+---
+// Isolated Featured Brand Spotlight: Tellofon (Best Quality, Best Price)
+// Placed within Griya Alfath ecosystem; strictly minimal & self-contained.
+interface Props {
+  bgVariant?: 'white' | 'alt';
+}
+
+const { bgVariant = 'white' } = Astro.props;
+const tellofonProductUrl = '/produk/plafon-pvc-tellofon/';
+const waTellofonUrl = `https://wa.me/6282157249454?text=${encodeURIComponent(
+  'Halo Mas Otello Griya Alfath, saya tertarik dengan produk Plafon PVC Tellofon (Best Quality, Best Price). Mohon info katalog motif dan penawaran harganya.'
+)}`;
+---
+
+<section class={`section-py ${bgVariant === 'alt' ? 'bg-alt' : 'bg-white'} tellofon-spotlight-section`} aria-labelledby="tellofon-spotlight-heading">
+  <div class="container">
+    <div class="tellofon-spotlight-card">
+      <div class="tellofon-content">
+        <div class="tellofon-badges">
+          <span class="tellofon-pill">Produk Unggulan Griya Alfath</span>
+          <span class="tellofon-tagline-badge">BEST QUALITY, BEST PRICE</span>
+        </div>
+
+        <div class="tellofon-logo-wrap">
+          <img
+            src="/images/brand/logo-tellofon.png"
+            alt="Logo Resmi Tellofon Plafon — Best Quality Plafon PVC"
+            class="tellofon-logo-img"
+            width="600"
+            height="200"
+            loading="lazy"
+          />
+        </div>
+
+        <h2 id="tellofon-spotlight-heading" class="tellofon-headline">
+          Tellofon &ndash; Best Quality, Best Price
+        </h2>
+
+        <p class="tellofon-desc">
+          Pilihan plafon PVC unggulan dari Griya Alfath untuk menghadirkan ruangan yang lebih estetik dengan kualitas terpercaya dan harga kompetitif.
+        </p>
+
+        <div class="tellofon-actions btn-group-responsive">
+          <a
+            href={tellofonProductUrl}
+            class="btn btn-accent"
+          >
+            Lihat Produk
+            <svg class="icon-svg" style="width:16px;height:16px;" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42 5.43 5.43H5v2z"/>
+            </svg>
+          </a>
+          <a
+            href={waTellofonUrl}
+            class="btn btn-whatsapp-green"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.33C9.33 7.33 9 7.41 8.74 7.69C8.47 7.96 7.74 8.64 7.74 10.05C7.74 11.45 8.77 12.81 8.91 13C9.05 13.2 10.92 16.08 13.8 17.32C14.49 17.61 15.02 17.79 15.44 17.93C16.13 18.15 16.76 18.12 17.26 18.04C17.81 17.96 18.96 17.35 19.2 16.67C19.44 16 19.44 15.41 19.37 15.3C19.3 15.19 19.11 15.12 18.82 14.98C18.53 14.84 17.11 14.14 16.85 14.05C16.59 13.95 16.4 13.91 16.21 14.2C16.02 14.5 15.48 15.12 15.31 15.3C15.15 15.5 14.99 15.52 14.7 15.37C14.41 15.23 13.49 14.93 12.4 13.96C11.55 13.2 10.98 12.27 10.82 11.98C10.65 11.7 10.8 11.54 10.95 11.4C11.08 11.27 11.24 11.06 11.39 10.89C11.53 10.72 11.58 10.6 11.68 10.4C11.77 10.2 11.72 10.03 11.65 9.89C11.58 9.74 11 8.33 10.76 7.76C10.53 7.21 10.3 7.28 10.13 7.27L9.53 7.33Z"/>
+            </svg>
+            Tanya Harga
+          </a>
+        </div>
+      </div>
+
+      <div class="tellofon-visual">
+        <div class="tellofon-photo-frame">
+          <img
+            src="/images/hero/hero-plafon-luxury.webp"
+            alt="Aplikasi interior plafon PVC modern Griya Alfath bersama brand unggulan Tellofon"
+            class="tellofon-photo"
+            width="640"
+            height="440"
+            loading="lazy"
+          />
+          <div class="tellofon-photo-caption">
+            <span>Mitra Brand Resmi</span>
+            <strong>Griya Alfath &times; Tellofon</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tellofon-spotlight-card {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
+    border: 1px solid #fed7aa;
+    border-top: 4px solid #f97316;
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 12px 32px rgba(15, 43, 72, 0.08);
+  }
+
+  .tellofon-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.125rem;
+  }
+
+  .tellofon-pill {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background-color: rgba(15, 43, 72, 0.08);
+    color: var(--primary);
+  }
+
+  .tellofon-tagline-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background-color: #ea580c;
+    color: #ffffff;
+  }
+
+  .tellofon-logo-wrap {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    max-width: 100%;
+  }
+
+  .tellofon-logo-img {
+    display: block;
+    max-height: 62px;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .tellofon-headline {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.2;
+    margin: 0 0 0.85rem 0;
+  }
+
+  .tellofon-desc {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-muted, #475569);
+    margin: 0 0 1.5rem 0;
+  }
+
+  .tellofon-photo-frame {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(15, 43, 72, 0.1);
+    box-shadow: 0 8px 24px rgba(15, 43, 72, 0.12);
+    background-color: #0f2b48;
+  }
+
+  .tellofon-photo {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+
+  .tellofon-photo-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--primary);
+    color: #ffffff;
+    font-size: 0.85rem;
+  }
+
+  .tellofon-photo-caption span {
+    color: #fed7aa;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .tellofon-spotlight-card {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      padding: 1.5rem;
+    }
+
+    .tellofon-photo {
+      height: 230px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .tellofon-spotlight-card {
+      padding: 1.25rem;
+    }
+
+    .tellofon-logo-img {
+      max-height: 48px;
+    }
+  }
+</style>
