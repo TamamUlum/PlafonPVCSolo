@@ -1,6 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+<<<<<<< HEAD
   "name": "plafon-pvc-solo",
+=======
+  "name": "plafonpvcsolo",
+>>>>>>> 5359992 (chore: remove 410 lines from _redirects and align worker name)
   "compatibility_date": "2026-11-01",
   "compatibility_flags": [
     "nodejs_compat"
