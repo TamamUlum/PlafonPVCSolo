@@ -51,10 +51,20 @@ scratch/
 
 # Migration, Audit & Temporary Build Data
 *.csv
+*.xlsx
+*.xls
+*.sql
+*.orig
+*.log
+_legacy_index.html
+scripts/*.py
 audit-seo-aeo-geo/
 *-report.md
 *-summary.md
 portfolio-import-summary.md
 migration-work-area/
+backup*/
+tmp/
+.temp/
 
 
