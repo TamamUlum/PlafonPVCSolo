@@ -1,0 +1,35 @@
+---
+import { LEGACY_REDIRECTS } from '../data/legacy-redirects';
+
+export function getStaticPaths() {
+  return Object.entries(LEGACY_REDIRECTS).map(([slug, target]) => ({
+    params: { legacy: slug },
+    props: { target },
+  }));
+}
+
+interface Props {
+  target: string;
+}
+
+const { target } = Astro.props;
+const canonicalUrl = `https://plafonpvcsolo.com${target}`;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <title>Dialihkan ke {target} | Plafon PVC Solo</title>
+    <script is:inline define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p>
+      Halaman telah dipindahkan ke <a href={target}>{canonicalUrl}</a>.
+    </p>
+  </body>
+</html>

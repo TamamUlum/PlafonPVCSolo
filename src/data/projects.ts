@@ -363,7 +363,8 @@ export const projects: Project[] = [
     ],
     relatedArticles: [
       { title: 'Inspirasi Desain Drop Ceiling dan Lampu Sembunyi Modern', url: '/blog/inspirasi-desain-drop-ceiling-lampu-sembunyi/' }
-    ]
+    ],
+    sourceUrl: 'https://www.instagram.com/plafonpvcsolo/p/CFazGCcAcPf/'
   },
   {
     id: 'proyek-komersial-simran',
@@ -495,7 +496,8 @@ export const projects: Project[] = [
     ],
     relatedArticles: [
       { title: 'Inspirasi Desain Drop Ceiling dan Lampu Sembunyi Modern', url: '/blog/inspirasi-desain-drop-ceiling-lampu-sembunyi/' }
-    ]
+    ],
+    sourceUrl: 'https://www.instagram.com/plafonpvcsolo/p/CVwlZ3GhftS/'
   },
   {
     id: 'rangka-atap-baja-ringan',

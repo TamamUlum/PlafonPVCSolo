@@ -38,6 +38,26 @@ const isStandalone = project.type === 'standalone' || isFlagship;
 const isIndexable = project.isIndexable !== false;
 const robotsTag = isIndexable ? 'index, follow' : 'noindex, follow';
 
+const buildFlagshipEmbed = (url?: string) => {
+  if (!url) return null;
+  const igMatch = url.match(/instagram\.com\/(?:[^/]+\/)?(p|reel)\/([^/?#]+)/i);
+  if (igMatch) {
+    const isReel = igMatch[1].toLowerCase() === 'reel';
+    const shortcode = igMatch[2];
+    return {
+      platform: 'instagram' as const,
+      embedType: 'instagram' as const,
+      id: shortcode,
+      embedUrl: `https://www.instagram.com/${isReel ? 'reel' : 'p'}/${shortcode}/`,
+      isReel,
+      valid: true,
+    };
+  }
+  return null;
+};
+
+const flagshipEmbed = isFlagship ? buildFlagshipEmbed(project.sourceUrl) : null;
+
 const relatedProjects = getRelatedProjects(project, 3);
 
 const breadcrumbItems = [
@@ -175,6 +195,11 @@ const structuredData = {
               </a>
             </figcaption>
           </figure>
+          {flagshipEmbed && project.sourceUrl && (
+            <div class="project-hero-embed" style="margin-top: 1.5rem;">
+              <SocialEmbed embed={flagshipEmbed} title={project.title} sourceUrl={project.sourceUrl} />
+            </div>
+          )}
         </div>
       ) : isStandalone && project.embed ? (
         <div class="project-hero-embed">
